@@ -1,0 +1,3 @@
+{
+  "ignorePatterns": ["dist", "public/mediapipe", "node_modules"]
+}

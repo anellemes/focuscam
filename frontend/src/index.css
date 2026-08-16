@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #FFF7FA;
+  --color-bg-secondary: #FFF0F5;
+  --color-primary: #E8A0B8;
+  --color-accent: #D9789A;
+  --color-soft: #F6D6E1;
+  --color-light: #FCECEF;
+  --color-cream: #FFFDF9;
+  --color-text: #3D3035;
+  --color-text-secondary: #806F76;
+  --color-success: #8FAF9B;
+  --color-warning: #D8A15D;
+  --color-error: #C87575;
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgba(61, 48, 53, 0.04), 0 8px 24px -8px rgba(217, 120, 154, 0.18);
+  --shadow-glow: 0 20px 60px -20px rgba(232, 160, 184, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reusable card / interactive primitives shared across pages */
+.card {
+  background-color: var(--color-cream);
+  border: 1px solid color-mix(in srgb, var(--color-soft) 70%, transparent);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-accent);
+  color: var(--color-cream);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.875rem 1.75rem;
+  box-shadow: var(--shadow-glow);
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.btn-primary:hover {
+  background-color: color-mix(in srgb, var(--color-accent) 88%, black);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
